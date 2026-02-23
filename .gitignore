@@ -1,0 +1,26 @@
+# Python Virtual Environments
+venv/
+env/
+.env
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# PyTorch and ONNX Models (Too large to push)
+*.pt
+*.pth
+*.onnx
+*.onnx.data
+
+# Log Files and Output
+*.log
+*.npz
+
+# Rust Builds
+yukukaba-core/target/
+yukukaba-core/Cargo.lock
+
+# macOS specific
+.DS_Store

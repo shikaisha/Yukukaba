@@ -1,0 +1,14 @@
+[package]
+name = "yukukaba-core"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+name = "yukukaba_core"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+pyo3 = { version = "0.22", features = ["extension-module"] }
+rand = { version = "0.8", features = ["small_rng"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
