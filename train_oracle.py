@@ -3,56 +3,14 @@ import time
 import torch
 import torch.nn as nn
 import torch.optim as optim
-from torch.distributions.categorical import Categorical
 import numpy as np
 
+# PPONet is shared with train_online (obs_dim parametrized)
 try:
+    from train_online import PPONet
     from env import env
 except ImportError:
     pass
-
-class PPONet(nn.Module):
-    def __init__(self, input_dim=651, output_dim=91):
-        super().__init__()
-        # Actor
-        self.actor = nn.Sequential(
-            nn.Linear(input_dim, 512),
-            nn.ReLU(),
-            nn.Linear(512, 256),
-            nn.ReLU(),
-            nn.Linear(256, 128),
-            nn.ReLU(),
-            nn.Linear(128, output_dim)
-        )
-        # Critic
-        self.critic = nn.Sequential(
-            nn.Linear(input_dim, 512),
-            nn.ReLU(),
-            nn.Linear(512, 256),
-            nn.ReLU(),
-            nn.Linear(256, 128),
-            nn.ReLU(),
-            nn.Linear(128, 1)
-        )
-        
-    def forward(self, x):
-        return self.actor(x)
-
-    def get_value(self, x):
-        return self.critic(x)
-        
-    def get_action_and_value(self, x, mask=None, action=None):
-        logits = self.actor(x)
-        
-        if mask is not None:
-            invalid_mask = mask == 0
-            logits = logits.masked_fill(invalid_mask, -1e9)
-            
-        probs = Categorical(logits=logits)
-        if action is None:
-            action = probs.sample()
-            
-        return action, probs.log_prob(action), probs.entropy(), self.critic(x)
 
 def train_ppo(
     total_timesteps=5000000,
@@ -72,7 +30,7 @@ def train_ppo(
     game_env = env(oracle=True)
     
     input_dim = 651
-    agent = PPONet(input_dim=input_dim).to(device)
+    agent = PPONet(obs_dim=input_dim).to(device)
     optimizer = optim.Adam(agent.parameters(), lr=learning_rate, eps=1e-5)
     
     num_envs = 1

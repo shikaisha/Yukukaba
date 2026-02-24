@@ -1,50 +1,17 @@
 import os
 import torch
-import torch.nn as nn
 import torch.optim as optim
 import torch.nn.functional as F
 from torch.distributions.categorical import Categorical
 import numpy as np
 
+# PPONet is shared with train_online (obs_dim parametrized)
 try:
+    from train_online import PPONet
     from env import env
 except ImportError:
     pass
 
-class PPONet(nn.Module):
-    def __init__(self, input_dim=378, output_dim=91):
-        super().__init__()
-        self.actor = nn.Sequential(
-            nn.Linear(input_dim, 256),
-            nn.ReLU(),
-            nn.Linear(256, 128),
-            nn.ReLU(),
-            nn.Linear(128, output_dim)
-        )
-        self.critic = nn.Sequential(
-            nn.Linear(input_dim, 256),
-            nn.ReLU(),
-            nn.Linear(256, 128),
-            nn.ReLU(),
-            nn.Linear(128, 1)
-        )
-    def forward(self, x):
-        return self.actor(x)
-
-class OracleNet(nn.Module):
-    def __init__(self, input_dim=651, output_dim=91):
-        super().__init__()
-        self.actor = nn.Sequential(
-            nn.Linear(input_dim, 512),
-            nn.ReLU(),
-            nn.Linear(512, 256),
-            nn.ReLU(),
-            nn.Linear(256, 128),
-            nn.ReLU(),
-            nn.Linear(128, output_dim)
-        )
-    def forward(self, x):
-        return self.actor(x)
 
 def distill(
     total_steps=1000000,
@@ -54,12 +21,12 @@ def distill(
     print("Starting Knowledge Distillation (Oracle -> Student)...")
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     
-    # モデルの準備
-    teacher = OracleNet(input_dim=651).to(device)
+    # teacher は obs_dim=651 の PPONet で代替（Phase 1-B でバックボーン抽象化予定）
+    teacher = PPONet(obs_dim=651).to(device)
     teacher.load_state_dict(torch.load("oracle_model.pt", map_location=device))
     teacher.eval()
     
-    student = PPONet(input_dim=378).to(device)
+    student = PPONet(obs_dim=378).to(device)
     optimizer = optim.Adam(student.parameters(), lr=learning_rate)
     
     # 環境（Oracleモード）

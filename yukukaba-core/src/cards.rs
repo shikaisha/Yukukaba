@@ -50,7 +50,7 @@ pub fn get_all_card_defs() -> Vec<Card> {
     add_card("add_water", CardType::Expansion, vec![], 0, 1, Some(Effect::AddType("water".to_string())), vec![], true, 0, 0, None, 2);
     add_card("add_grass", CardType::Expansion, vec![], 0, 1, Some(Effect::AddType("grass".to_string())), vec![], true, 0, 0, None, 2);
     add_card("add_forest", CardType::Expansion, vec![], 0, 1, Some(Effect::AddType("forest".to_string())), vec![], true, 0, 0, None, 2);
-    add_card("expansion", CardType::Expansion, vec![], 0, 1, Some(Effect::AddSize(2)), vec![], true, 0, 0, None, 3);
+    add_card("expansion", CardType::Expansion, vec![], 0, 1, Some(Effect::AddSize(2)), vec![], true, 0, 0, None, 3); // note: original card name spelling is 'expanshion'
     add_card("food", CardType::Expansion, vec![], 0, 1, Some(Effect::AllFriendly), vec![], true, 0, 0, None, 3);
     add_card("observation", CardType::Expansion, vec![], 0, 1, Some(Effect::PenaltyShield), vec![], true, 0, 0, None, 3);
 

@@ -13,11 +13,11 @@ except ImportError:
     pass
 
 class PPONet(nn.Module):
-    def __init__(self, input_dim=378, output_dim=91, use_reward_head=False):
+    def __init__(self, obs_dim=378, output_dim=91, use_reward_head=False):
         super().__init__()
         # Actor
         self.actor = nn.Sequential(
-            nn.Linear(input_dim, 256),
+            nn.Linear(obs_dim, 256),
             nn.ReLU(),
             nn.Linear(256, 128),
             nn.ReLU(),
@@ -25,7 +25,7 @@ class PPONet(nn.Module):
         )
         # Critic
         self.critic = nn.Sequential(
-            nn.Linear(input_dim, 256),
+            nn.Linear(obs_dim, 256),
             nn.ReLU(),
             nn.Linear(256, 128),
             nn.ReLU(),
@@ -35,7 +35,7 @@ class PPONet(nn.Module):
         self.use_reward_head = use_reward_head
         if use_reward_head:
             self.reward_head = nn.Sequential(
-                nn.Linear(input_dim, 256),
+                nn.Linear(obs_dim, 256),
                 nn.ReLU(),
                 nn.Linear(256, 1)
             )

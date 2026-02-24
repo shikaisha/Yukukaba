@@ -24,3 +24,17 @@ yukukaba-core/Cargo.lock
 
 # macOS specific
 .DS_Store
+
+# Package / install artifacts
+*.egg-info/
+dist/
+build/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE
+.vscode/
+.idea/

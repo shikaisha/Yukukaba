@@ -223,7 +223,8 @@ class Game:
 # ILP Agent
 # ──────────────────────────────────────────────
 
-class ILPAgent(Agent):
+class SolverAgent(Agent):
+    """ドラフトはランダム、配置はDFSソルバーに委譲。（旧名: ILPAgent）"""
     def __init__(self, rng: random.Random | None = None):
         self.rng = rng or random.Random()
 

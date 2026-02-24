@@ -17,7 +17,7 @@ EXPANSION_CARDS = [
     {"name": "add_water",   "card_type": "expansion", "effect": "ADD_TYPE",       "effect_value": "water",  "copies_in_deck": 2},
     {"name": "add_grass",   "card_type": "expansion", "effect": "ADD_TYPE",       "effect_value": "grass",  "copies_in_deck": 2},
     {"name": "add_forest",  "card_type": "expansion", "effect": "ADD_TYPE",       "effect_value": "forest", "copies_in_deck": 2},
-    {"name": "expansion",   "card_type": "expansion", "effect": "ADD_SIZE",       "effect_value": 2,        "copies_in_deck": 3},
+    {"name": "expansion",   "card_type": "expansion", "effect": "ADD_SIZE",       "effect_value": 2,        "copies_in_deck": 3},  # note: original card name spelling is 'expanshion'
     {"name": "food",        "card_type": "expansion", "effect": "ALL_FRIENDLY",   "effect_value": None,     "copies_in_deck": 3},
     {"name": "observation", "card_type": "expansion", "effect": "PENALTY_SHIELD", "effect_value": None,     "copies_in_deck": 3},
 ]
